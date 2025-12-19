@@ -61,6 +61,7 @@ section.allElems{
     /* align-items: start; */
     gap: 40px;
     flex-grow: 1;
+    position: absolute;
 }
 
 .elem{
@@ -94,6 +95,10 @@ section.allElems{
     scale: 0.97;
 }
 
+.elem img:focus{
+    border: none;
+}
+
 .fullElem{
     height: 100%;
     width: 100%;
@@ -101,5 +106,25 @@ section.allElems{
     padding: 40px;
     background-color: var(--sec);
     display: none;
+    position: absolute;
+    text-shadow: 2px 2px 2px #888;
 }
 
+
+.back{
+    font-size: 20px;
+    font-weight: 700;
+    background-color: var(--pri);
+    border-radius: 50%;
+    padding: 10px;
+    box-shadow:  1px 1px red;
+    cursor: pointer;
+}
+
+.back i{
+    color: black;
+}
+
+.back:active{
+    scale: 0.97;
+}
