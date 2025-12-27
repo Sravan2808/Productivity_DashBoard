@@ -1,8 +1,9 @@
-:root{
-    --pri:#F8F4E1;
-    --sec:#4E1F00;
-    --tri:#FEBA17;
-    --qua:#74512D;
+:root {
+  --pri: #f8f4e1;
+  --sec: #4e1f00;
+  --tri: #feba17;
+  --qua: #74512d;
+  --red: red;
 }
 
 @font-face {
@@ -44,87 +45,289 @@ body {
   background-color: var(--sec);
 }
 
-nav{
-    position: fixed;
-    width: 100%;
-    height: 60px;
-    background-color: var(--qua);
+nav {
+  position: fixed;
+  width: 100%;
+  height: 60px;
+  background-color: var(--qua);
 }
 
-section.allElems{
-    height: 100%;
-    width: 100%;
-    padding: 40px;
-    padding-top: 80px;
-    display: flex;
-    /* flex-wrap: wrap; */
-    /* align-items: start; */
-    gap: 40px;
-    flex-grow: 1;
-    position: absolute;
+section.allElems {
+  height: 100%;
+  width: 100%;
+  padding: 40px;
+  padding-top: 80px;
+  display: flex;
+  /* flex-wrap: wrap; */
+  /* align-items: start; */
+  gap: 40px;
+  flex-grow: 1;
+  position: absolute;
 }
 
-.elem{
-    background-color: var(--tri);
-    /* padding: 30px 40px; */
-    border-radius: 10px;
-    font-size: 30px;
-    height: 300px;
-    width: 300px;
-    overflow: hidden;
-    position: relative;
-    transition: all ease 0.5s;
-    box-shadow: 5px 5px rgba(249, 249, 246, 0.112);
-    cursor: pointer;
+.elem {
+  background-color: var(--tri);
+  /* padding: 30px 40px; */
+  border-radius: 10px;
+  font-size: 30px;
+  height: 300px;
+  width: 300px;
+  overflow: hidden;
+  position: relative;
+  transition: all ease 0.5s;
+  box-shadow: 5px 5px rgba(249, 249, 246, 0.112);
+  cursor: pointer;
 }
 
-.elem img{
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
+.elem img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
 }
 
-.elem h2{
-    position: absolute;
-    bottom: 5%;
-    right: 3%;
-    font-weight: 500;
-    font-size: 1.5rem;
+.elem h2 {
+  position: absolute;
+  bottom: 5%;
+  right: 3%;
+  font-weight: 500;
+  font-size: 1.5rem;
 }
-.elem:active{
-    scale: 0.97;
-}
-
-.elem img:focus{
-    border: none;
+.elem:active {
+  scale: 0.97;
 }
 
-.fullElem{
-    height: 100%;
-    width: 100%;
-    font-size: 60px;
-    padding: 40px;
-    background-color: var(--sec);
-    display: none;
-    position: absolute;
-    text-shadow: 2px 2px 2px #888;
+.elem img:focus {
+  border: none;
 }
 
-
-.back{
-    font-size: 20px;
-    font-weight: 700;
-    background-color: var(--pri);
-    border-radius: 50%;
-    padding: 10px;
-    box-shadow:  1px 1px red;
-    cursor: pointer;
+.fullElem {
+  height: 100%;
+  width: 100%;
+  /* font-size: 60px; */
+  padding: 40px;
+  background-color: var(--sec);
+  display: none;
+  position: absolute;
+  text-shadow: 2px 2px 2px #888;
 }
 
-.back i{
-    color: black;
+.back {
+  font-size: 20px;
+  font-weight: 700;
+  background-color: var(--pri);
+  border-radius: 50%;
+  padding: 10px;
+  box-shadow: 1px 1px var(--red);
+  cursor: pointer;
 }
 
-.back:active{
-    scale: 0.97;
+.back i {
+  color: black;
+}
+
+.back:active {
+  scale: 0.97;
+}
+
+.todo-list-fullpage h2 {
+  font-size: 65px;
+}
+
+.todo-list-fullpage .todo-container {
+  height: 80%;
+  width: 100%;
+  margin-top: 40px;
+  /* background-color: var(--qua); */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.todo-list-fullpage .todo-container .addTask {
+  width: 33%;
+  background-color: var(--qua);
+  border-radius: 20px;
+  height: 100%;
+}
+
+.todo-list-fullpage .todo-container .addTask form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px;
+}
+
+.todo-container .addTask form input#task-input {
+  padding: 10px 25px;
+  width: 100%;
+  font-size: 28px;
+  background-color: var(--pri);
+  color: var(--sec);
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.todo-container .addTask form textarea {
+  padding: 10px 25px;
+  width: 100%;
+  font-size: 28px;
+  background-color: var(--pri);
+  color: var(--sec);
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.todo-container .addTask form button {
+  padding: 10px 25px;
+  width: 100%;
+  font-size: 26px;
+  background-color: var(--tri);
+  font-weight: 700;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  margin-bottom: 20px;
+  transition: all ease 0.5s;
+}
+.todo-container .addTask form button:active {
+  scale: 0.95;
+}
+
+.todo-list-fullpage .todo-container .allTask {
+  width: 65%;
+  background-color: var(--qua);
+  border-radius: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px;
+  overflow: auto;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background-color: var(--pri);
+  padding: 20px 30px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.532);
+  transition: all ease 0.5s;
+}
+.task:hover {
+  box-shadow: 3px 3px rgb(235, 229, 229);
+}
+.task h5 {
+  color: var(--sec);
+  font-size: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.task h5 span {
+  color: var(--pri);
+  background-color: var(--red);
+  padding: 4px 8px;
+  border-radius: 50px;
+  font-size: 11px;
+}
+.task h5 span.true {
+  opacity: 1;
+}
+.task h5 span.false {
+  opacity: 0;
+}
+
+.task button {
+  padding: 15px 30px;
+  color: var(--pri);
+  background-color: rgba(0, 128, 0, 0.635);
+  font-size: 20px;
+  border-radius: 5px;
+  box-shadow: 3px 3px 1px black;
+  transition: all ease 0.5s;
+}
+
+.task button:active {
+  scale: 0.97;
+}
+.task button:hover {
+  background-color: green;
+}
+
+.mark-imp {
+  display: flex;
+  justify-content: flex-start;
+  justify-content: center;
+  padding: 10px 10px;
+  margin-bottom: 20px;
+  width: 100%;
+  gap: 30px;
+}
+
+.mark-imp input {
+  scale: 1.7;
+}
+
+.mark-imp label {
+  font-size: 21px;
+}
+
+.daily-planner-fullpage {
+  /* display: block; */
+}
+
+.daily-planner-fullpage h2 {
+  font-size: 70px;
+}
+
+.daily-planner-fullpage .day-planner {
+  background-color: var(--qua);
+  height: 82%;
+  margin-top: 30px;
+  width: 100%;
+  border-radius: 10px;
+  padding: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  overflow: auto;
+}
+
+.daily-planner-fullpage .day-planner .day-planner-time {
+  /* background-color: red; */
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 49%;
+  margin-bottom: 15px;
+}
+
+.day-planner .day-planner-time p{
+  position: absolute;
+  top: 10%;
+  left: 2%;
+  font-size: 16px;
+  color: var(--tri);
+}
+
+.day-planner .day-planner-time input{
+  padding: 20px 45px;
+  width: 100%;
+  background-color: var(--sec);
+  border-radius: 5px;
+  border: none;
+  font-size: 30px;
+  outline: none;
+  padding-top: 30px;
 }
