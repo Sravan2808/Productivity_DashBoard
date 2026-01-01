@@ -4,6 +4,8 @@
   --tri: #feba17;
   --qua: #74512d;
   --red: red;
+  --green:rgb(9,138,89);
+  --blue:rgb(0,191,255)
 }
 
 @font-face {
@@ -330,4 +332,125 @@ section.allElems {
   font-size: 30px;
   outline: none;
   padding-top: 30px;
+}
+
+.motivational-fullpage{
+  /* display: block; */
+  position:relative
+}
+
+.motivational-fullpage .motivation-container{
+  height: 30vw;
+  width: 30vw;
+  position: absolute;
+  transform: translate(-50%,-50%);
+  left: 50%;
+  top: 50%;
+  border-radius: 50px;
+}
+
+.motivational-fullpage .motivation-container::after{
+  content: '';
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  background-color: var(--tri);
+  border-radius: 50px;
+  scale: 1.09;
+  z-index: 8;
+  filter: blur(100px);
+}
+
+.motivational-fullpage .motivation-container .motivation-wrapper{
+  z-index: 10;
+  position: absolute;
+  width: 100%;
+  background-color: var(--tri);
+  border-radius: 40px;
+  padding: 15px;
+  box-shadow: 10px 5px  var(--sec);
+}
+
+.motivation-1{
+  /* background-color: var(--qua); */
+  padding: 20px;
+  border-radius: 20px;
+  width: fit-content;
+
+}
+
+.motivation-1 h2{
+  font-size: 30px;
+}
+
+.motivation-2 {
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.motivation-2 h1{
+  font-size: 30px;
+  color: var(--sec);
+}
+
+.motivation-3 h2{
+  font-size: 30px;
+  text-align: right;
+  padding: 10px;
+}
+.quote1{
+  opacity: 0.2;
+}
+.quote2{
+  position: relative;
+  left: 80%;
+  opacity: 0.2;
+}
+
+.pomodoro-fullpage{
+  /* display: block; */
+  position: relative;
+}
+
+.pomodoro-fullpage h2{
+  font-size: 75px;
+}
+
+.pomodoro-fullpage .pomo-timer{
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+}
+
+.pomo-timer h1{
+  font-size: 120px;
+}
+.pomo-timer button{
+  background-color: var(--qua);
+  padding: 10px 20px;
+  font-size: 25px;
+  margin: 20px;
+  border-radius: 5px;
+  border: none;
+  box-shadow: 3px 3px 0px var(--pri);
+  cursor: pointer;
+  transition: all ease 0.2s;
+  font-weight: 800;
+}
+
+.pomo-timer button:active{
+  scale: 0.95;
+}
+
+.pomodoro-fullpage .session{
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%,0);
+  background-color: var(--green);
+  padding: 15px 30px;
+  font-size: 30px;
+  border-radius: 5px;
 }
