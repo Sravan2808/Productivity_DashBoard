@@ -121,68 +121,188 @@ function motivationQuote() {
 
 motivationQuote();
 
-let timerInterval = null;
-let totalSeconds = 25 * 60;
+function pomodoroTimer() {
+  let timerInterval = null;
+  let totalSeconds = 25 * 60;
 
-let timer = document.querySelector(".pomo-timer h1");
-let startBtn = document.querySelector(".pomo-timer .start-timer");
-let resetBtn = document.querySelector(".pomo-timer .Reset-timer");
-let pauseBtn = document.querySelector(".pomo-timer .pause-timer");
-var session = document.querySelector(".pomodoro-fullpage .session");
-var isWorkSession = true;
+  let timer = document.querySelector(".pomo-timer h1");
+  let startBtn = document.querySelector(".pomo-timer .start-timer");
+  let resetBtn = document.querySelector(".pomo-timer .Reset-timer");
+  let pauseBtn = document.querySelector(".pomo-timer .pause-timer");
+  var session = document.querySelector(".pomodoro-fullpage .session");
+  var isWorkSession = true;
 
-function updateTime() {
-  let minutes = Math.floor(totalSeconds / 60);
-  let seconds = totalSeconds % 60;
+  function updateTime() {
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
 
-  timer.innerHTML = `${String(minutes).padStart(2, "0")}:${String(
-    seconds
-  ).padStart(2, "0")}`;
-}
-
-function startTimer() {
-  clearInterval(timerInterval);
-  if (isWorkSession) {
-    timerInterval = setInterval(function () {
-      if (totalSeconds > 0) {
-        totalSeconds--;
-        updateTime();
-      } else {
-        isWorkSession = false;
-        clearInterval(timerInterval);
-        timer.innerHTML = "05:00";
-        session.innerHTML = "Take a Break";
-        session.style.backgroundColor = "var(--blue)";
-        totalSeconds = 5 * 60;
-      }
-    }, 1000);
-  } else {
-    timerInterval = setInterval(function () {
-      if (totalSeconds > 0) {
-        totalSeconds--;
-        updateTime();
-      } else {
-        isWorkSession = true;
-        clearInterval(timerInterval);
-        timer.innerHTML = "25:00";
-        session.innerHTML = "Work Session";
-        session.style.backgroundColor = "var(--green)";
-        totalSeconds = 25 * 60;
-      }
-    }, 1000);
+    timer.innerHTML = `${String(minutes).padStart(2, "0")}:${String(
+      seconds
+    ).padStart(2, "0")}`;
   }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    if (isWorkSession) {
+      timerInterval = setInterval(function () {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          updateTime();
+        } else {
+          isWorkSession = false;
+          clearInterval(timerInterval);
+          timer.innerHTML = "05:00";
+          session.innerHTML = "Take a Break";
+          session.style.backgroundColor = "var(--blue)";
+          totalSeconds = 5 * 60;
+        }
+      }, 1000);
+    } else {
+      timerInterval = setInterval(function () {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          updateTime();
+        } else {
+          isWorkSession = true;
+          clearInterval(timerInterval);
+          timer.innerHTML = "25:00";
+          session.innerHTML = "Work Session";
+          session.style.backgroundColor = "var(--green)";
+          totalSeconds = 25 * 60;
+        }
+      }, 1000);
+    }
+  }
+
+  function pauseTimer() {
+    clearInterval(timerInterval);
+  }
+
+  function resetTimer() {
+    totalSeconds = 25 * 60;
+    clearInterval(timerInterval);
+    updateTime();
+  }
+
+  startBtn.addEventListener("click", startTimer);
+  pauseBtn.addEventListener("click", pauseTimer);
+  resetBtn.addEventListener("click", resetTimer);
 }
 
-function pauseTimer() {
-  clearInterval(timerInterval);
+pomodoroTimer();
+
+function TimeDateWeather() {
+  let data = null;
+  var header1Time = document.querySelector(".header1 h1");
+  var header1Date = document.querySelector(".header1 h2");
+  var header2Temp = document.querySelector(".header2 h2");
+  var header2Condition = document.querySelector(".header2 h4");
+  var Precipitation = document.querySelector(".header2 .Precipitation");
+  var Humidity = document.querySelector(".header2 .Humidity");
+  var Wind = document.querySelector(".header2 .Wind");
+
+  async function weatherApiCall() {
+    let apiKey = "6f8a77a0dcaa42f4b1b191859260101";
+    let city = "Guntur";
+    let response = await fetch(
+      `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`
+    );
+    data = await response.json();
+    header2Temp.innerHTML = `${data.current.temp_c} °C`;
+    header2Condition.innerHTML = `${data.current.condition.text}`;
+    Wind.innerHTML = `Wind: ${data.current.wind_kph} kph`;
+    Humidity.innerHTML = `Humidity: ${data.current.humidity} %`;
+    Precipitation.innerHTML = `Heat Index: ${data.current.heatindex_c} %`;
+  }
+
+  weatherApiCall();
+
+  function timeDate() {
+    const totalDaysOfWeek = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ];
+    const totalMonths = [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ];
+    var date = new Date();
+    var dayOfWeek = totalDaysOfWeek[date.getDay()];
+    var hours = date.getHours();
+    var minutes = date.getMinutes();
+    var seconds = date.getSeconds();
+    var eroju = date.getDate();
+    var month = date.getMonth();
+    var year = date.getFullYear();
+
+    header1Date.innerHTML = `${String(eroju).padStart(2, "0")},${
+      totalMonths[month]
+    } ${year}`;
+    if (hours > 12) {
+      header1Time.innerHTML = `${dayOfWeek}, ${String(hours).padStart(
+        2,
+        "0"
+      )}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(
+        2,
+        "0"
+      )} PM`;
+    } else {
+      header1Time.innerHTML = `${dayOfWeek}, ${String(hours).padStart(
+        2,
+        "0"
+      )}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(
+        2,
+        "0"
+      )} AM`;
+    }
+  }
+
+  setInterval(timeDate, 1000);
 }
 
-function resetTimer() {
-  totalSeconds = 25 * 60;
-  clearInterval(timerInterval);
-  updateTime();
+TimeDateWeather();
+
+function changeTheme() {
+  var theme = document.querySelector(".theme");
+  var rootElement = document.documentElement;
+
+  var flag = 0;
+  theme.addEventListener("click", function () {
+    if (flag == 0) {
+      rootElement.style.setProperty("--pri", "#F8F4E1");
+      rootElement.style.setProperty("--sec", "#222831");
+      rootElement.style.setProperty("--tri", "#948979");
+      rootElement.style.setProperty("--qua", "#393E46");
+      flag = 1;
+    } else if (flag == 1) {
+      rootElement.style.setProperty("--pri", "#F1EFEC");
+      rootElement.style.setProperty("--sec", "#030303");
+      rootElement.style.setProperty("--tri", "#D4C9BE");
+      rootElement.style.setProperty("--qua", "#123458");
+      flag = 2;
+    } else if (flag == 2) {
+      rootElement.style.setProperty("--pri", "#F8F4E1");
+      rootElement.style.setProperty("--sec", "#381c0a");
+      rootElement.style.setProperty("--tri", "#FEBA17");
+      rootElement.style.setProperty("--qua", "#74512D");
+      flag = 0;
+    }
+  });
 }
 
-startBtn.addEventListener("click", startTimer);
-pauseBtn.addEventListener("click", pauseTimer);
-resetBtn.addEventListener("click", resetTimer);
+changeTheme();
